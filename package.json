@@ -1,7 +1,7 @@
 {
   "name": "rent-management-portal",
   "private": true,
-  "packageManager": "pnpm@11.1.2",
+  "packageManager": "pnpm@10.34.8",
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
@@ -13,7 +13,7 @@
     "test:e2e": "playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "^1.60.0",
+    "@playwright/test": "1.56.1",
     "@types/node": "^20.0.0",
     "prettier": "^3.3.0",
     "turbo": "^2.0.0",
