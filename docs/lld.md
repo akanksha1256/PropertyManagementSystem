@@ -1,9 +1,9 @@
-# Low-Level Design - Rent Management Portal
+# Low-Level Design - Property Management System
 
 ## 1. Project Structure
 
 ```
-rent-portal/
+PropertyManagementSystem/
 ├── apps/
 │   └── web/
 │       ├── src/
@@ -13,11 +13,10 @@ rent-portal/
 │       │   │   │   ├── properties/[id]/          GET  property + units
 │       │   │   │   ├── tenants/[id]/             GET  tenant dashboard or profile
 │       │   │   │   │   └── payment-methods/      GET + POST  saved methods
-│       │   │   │   ├── leases/[id]/
-│       │   │   │   │   ├── payments/             GET  payment list
-│       │   │   │   │   ├── pay/                  POST mark paid / pay rent
-│       │   │   │   │   └── remind/               POST send reminder
-│       │   │   │   └── units/[id]/               GET  unit info
+│       │   │   │   └── leases/[id]/
+│       │   │   │       ├── payments/             GET  payment list
+│       │   │   │       ├── pay/                  POST mark paid / pay rent
+│       │   │   │       └── remind/               POST send reminder
 │       │   │   ├── manager/                      Manager pages (thin server components)
 │       │   │   ├── tenant/                       Tenant page
 │       │   │   └── layout.tsx                    Root layout - imports Providers + Nav from @repo/ui
@@ -36,7 +35,7 @@ rent-portal/
 │       │   │       │   └── components/           StatusSection, MonthlyRevenueSection,
 │       │   │       │                             PaymentStatusSection, AttentionHero,
 │       │   │       │                             NeedsAttentionSection, AtRiskLeasesSection
-│       │   │       ├── properties/               PropertiesList, PropertyDetail, UnitDetail
+│       │   │       ├── properties/               PropertiesList, UnitDetail
 │       │   │       ├── tenant/                   TenantsList, TenantProfile (manager view)
 │       │   │       ├── tenant-dashboard/         TenantDashboard, PayRentModal, cards
 │       │   │       ├── lease/                    ManagerLeaseCard, TenantCurrentLeaseCard
@@ -44,7 +43,6 @@ rent-portal/
 │       │   │
 │       │   └── platform/                         Server-only - never imported by client code
 │       │       ├── db/index.ts                   In-memory data store
-│       │       ├── types/index.ts                Re-exports @repo/platform-types (snake_case)
 │       │       └── utils.ts                      withDelay, errorResponse, generateId
 │       │
 │       ├── next.config.mjs                       transpilePackages: [@repo/tokens, @repo/ui, @repo/data, @repo/platform-types]
@@ -127,13 +125,13 @@ packages/platform-types/src/      packages/data/src/                 packages/ui
   (snake_case canonical)              client.ts   (imports P.*)
                                       mappers.ts  (converts)     →   types/index.ts
         ↑                                                              (camelCase - exported)
-  apps/web re-exports via               ↑                               ↑
-  platform/types/index.ts       Only client.ts and                 Used by hooks, views,
-  API routes import              mappers.ts import                  and components
-  from @repo/platform-types      from @repo/platform-types
+  apps/web API routes and               ↑                               ↑
+  platform/ import directly     Only client.ts and                 Used by hooks, views,
+  from @repo/platform-types      mappers.ts import                  and components
+                                 from @repo/platform-types
 ```
 
-`apps/web/src/platform/types/index.ts` is a thin `export type * from "@repo/platform-types"` - it exists only so API route handlers can use the `@/platform/types` alias without a full package path. The canonical definitions live in `@repo/platform-types`.
+API route handlers and `packages/data/src/apiClient` import these types directly from `@repo/platform-types`, where the only definitions live.
 
 ### Key Domain Types (camelCase - `packages/data/src/types/index.ts`)
 
@@ -179,11 +177,9 @@ import { Button, DataTable } from "@repo/ui";
 
 // ✅ In API route handlers (server only)
 import type { Payment } from "@repo/platform-types";
-// or via the app alias:
-import type { Payment } from "@/platform/types";
 
 // ❌ Never
-import type { Payment } from "@/platform/types"; // in components, views, or hooks
+import type { Payment } from "@repo/platform-types"; // in components, views, or hooks
 import type { Payment } from "../../types"; // relative cross-boundary import
 ```
 
@@ -198,8 +194,7 @@ import type { Payment } from "../../types"; // relative cross-boundary import
 | GET    | `/api/properties/[id]`              | Property header + all units    | `PropertyDetailData`                                        |
 | GET    | `/api/tenants`                      | Full tenant list               | `TenantListItem[]`                                          |
 | POST   | `/api/tenants`                      | Create a new tenant            | `{ tenant: Tenant }`                                        |
-| GET    | `/api/tenants/[id]`                 | Tenant dashboard (tenant view) | `{ dashboard: TenantDashboardData, payments: Payment[] }`   |
-| GET    | `/api/tenants/[id]/profile`         | Tenant profile (manager view)  | `TenantProfile`                                             |
+| GET    | `/api/tenants/[id]`                 | Tenant with lease and payments | `TenantProfileData`                                         |
 | GET    | `/api/tenants/[id]/payment-methods` | Saved payment methods          | `PaymentMethod[]`                                           |
 | POST   | `/api/tenants/[id]/payment-methods` | Add a new payment method       | `PaymentMethod`                                             |
 | GET    | `/api/leases/[id]/payments`         | Payment history for a lease    | `Payment[]`                                                 |
@@ -496,14 +491,14 @@ if (!data) return <EmptyState title={s.emptyTitle} description={s.emptyDescripti
 ### Pages vs Views
 
 ```tsx
-// apps/web/src/app/manager/properties/[id]/page.tsx - thin server component
+// apps/web/src/app/manager/tenants/[id]/page.tsx - thin server component
 export default function Page({ params }: { params: { id: string } }) {
-  return <PropertyDetail propertyId={params.id} />;
+  return <TenantProfile tenantId={params.id} />;
 }
 
-// apps/web/src/client/views/properties/PropertyDetail.tsx - "use client" view
-export const PropertyDetail = ({ propertyId }: Props) => {
-  const { data, isLoading, isError, error, refetch } = usePropertyDetail(propertyId);
+// apps/web/src/client/views/tenant/TenantProfile.tsx - "use client" view
+export const TenantProfile = ({ tenantId }: Props) => {
+  const { data, isLoading, isError, error, refetch } = useTenantProfile(tenantId);
   // ... guards + render
 };
 ```
@@ -562,17 +557,16 @@ const pendingPayment = payingPeriodMonth
 
 ### View Map
 
-| View Component     | Route                                     | Hook(s) Used                                                              |
-| ------------------ | ----------------------------------------- | ------------------------------------------------------------------------- |
-| `ManagerDashboard` | `/manager`                                | `useManagerDashboard`                                                     |
-| `PaymentsPage`     | `/manager/payments`                       | `useAllPayments`                                                          |
-| `PropertiesList`   | `/manager/properties`                     | `useManagerDashboard`, `useCreateProperty`                                |
-| `PropertyDetail`   | `/manager/properties/[id]`                | `usePropertyDetail`, `useCreateLease`, `useCreateTenant`, `useAllTenants` |
-| `UnitDetail`       | `/manager/properties/[id]/units/[unitId]` | `usePropertyDetail`, `usePayments`, `useMarkPaid`, `useSendReminder`      |
-| `TenantsList`      | `/manager/tenants`                        | `useAllTenants`, `useCreateTenant`                                        |
-| `TenantProfile`    | `/manager/tenants/[id]`                   | `useTenantProfile`                                                        |
-| `TenantDashboard`  | `/tenant`                                 | `useTenantDashboard`                                                      |
-| `PayRentModal`     | modal inside `/tenant`                    | `usePaymentMethods`, `usePayRent`, `useAddPaymentMethod`                  |
+| View Component     | Route                                     | Hook(s) Used                                                         |
+| ------------------ | ----------------------------------------- | -------------------------------------------------------------------- |
+| `ManagerDashboard` | `/manager`                                | `useManagerDashboard`                                                |
+| `PaymentsPage`     | `/manager/payments`                       | `useAllPayments`                                                     |
+| `PropertiesList`   | `/manager/properties`                     | `useManagerDashboard`, `useCreateProperty`                           |
+| `UnitDetail`       | `/manager/properties/[id]/units/[unitId]` | `usePropertyDetail`, `usePayments`, `useMarkPaid`, `useSendReminder` |
+| `TenantsList`      | `/manager/tenants`                        | `useAllTenants`, `useCreateTenant`                                   |
+| `TenantProfile`    | `/manager/tenants/[id]`                   | `useTenantProfile`                                                   |
+| `TenantDashboard`  | `/tenant`                                 | `useTenantDashboard`                                                 |
+| `PayRentModal`     | modal inside `/tenant`                    | `usePaymentMethods`, `usePayRent`, `useAddPaymentMethod`             |
 
 ---
 

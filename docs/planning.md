@@ -1,8 +1,8 @@
-# Planning & Decision Log - Rent Management Portal
+# Planning & Decision Log - Property Management System
 
 ## What Was Built
 
-A two-sided rent management portal covering the full read + action surface of the product:
+A two-sided property management system covering the full read + action surface of the product:
 
 **Manager side (`/manager`)**
 
@@ -13,7 +13,7 @@ A two-sided rent management portal covering the full read + action surface of th
   - Search by tenant name, property, or unit label
   - Sortable columns: property/unit, amount, period, paid on, status
   - Per-row `PaymentRowMenu` and click-through to tenant profile
-- Property list → property detail → unit detail drill-down; property list supports PillTab status filters and search
+- Property list with expandable unit rows → unit detail drill-down; property list supports PillTab status filters and search
 - Per-unit payment history table with:
   - **Mark as Paid** - optimistic update with rollback on failure, per-row loading state, toast feedback
   - **Send Reminder** - 24-hour disable window, "Last sent" sublabel, toast feedback
@@ -55,9 +55,9 @@ Core create flows are now implemented: **Add Property** modal, **Add Lease** mod
 
 ### Authentication / session management
 
-There is no login. Manager and tenant views are separated by route namespace only (`/manager` vs `/tenant`). The tenant view is hardcoded to Alice Johnson (`tenant-1`).
+There is no login. Manager and tenant views are separated by route namespace only (`/manager` vs `/tenant`). The tenant view is hardcoded to Bob Martinez (`tenant-2`).
 
-The hardcoding is intentional for this demo scope: in a real application, a tenant would log in and the session would carry their `tenantId`. The `/tenant` route would read that ID from the session and pass it to `useTenantDashboard(tenantId)`, directing each tenant directly to their own dashboard. Since there is no auth layer here, `tenant-1` is used as a stand-in for "the currently logged-in tenant."
+The hardcoding is intentional for this demo scope: in a real application, a tenant would log in and the session would carry their `tenantId`. The `/tenant` route would read that ID from the session and pass it to `useTenantDashboard(tenantId)`, directing each tenant directly to their own dashboard. Since there is no auth layer here, `tenant-2` is used as a stand-in for "the currently logged-in tenant."
 
 The data-fetching code is already written generically - `useTenantDashboard` and `usePayRent` both accept `tenantId` as a parameter, so swapping in a real session ID requires no changes to hooks or views, only to where the ID is sourced.
 
@@ -99,7 +99,7 @@ shadcn's default "base-nova" style targets Tailwind v4 (`@theme inline`, CSS var
 
 ### `packages/data` wire-type boundary
 
-The `apps/web` API routes and platform DB use a snake_case wire format (`src/platform/types/`). Rather than exposing that internal path across the workspace, `packages/data` carries its own copy of the wire types in `src/wireTypes.ts` (not exported from the package index). Only `apiClient/client.ts` and `apiClient/mappers.ts` import from it - the same single-file boundary that existed inside `apps/web`, now enforced at the package level.
+The `apps/web` API routes and platform DB use a snake_case wire format defined once in `@repo/platform-types`. Within `packages/data`, only `apiClient/client.ts` and `apiClient/mappers.ts` import from it - the same single-file boundary that existed inside `apps/web`, now enforced at the package level.
 
 ### `transpilePackages` over a build pipeline
 

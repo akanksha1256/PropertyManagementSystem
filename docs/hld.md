@@ -1,8 +1,8 @@
-# High-Level Design - Rent Management Portal
+# High-Level Design - Property Management System
 
 ## 1. Overview
 
-The Rent Management Portal is a two-sided web application serving two distinct user personas over a single shared data model:
+The Property Management System is a two-sided web application serving two distinct user personas over a single shared data model:
 
 - **Property Manager** - oversees properties, units, leases, tenants, and rent collection
 - **Tenant** - views their own lease, property details, payment history, and can pay rent
@@ -90,7 +90,7 @@ The application is built as a pnpm + Turborepo monorepo. The Next.js app is a th
 │  │ @repo/tokens   │  │  @repo/data    │  │     @repo/ui         │  │
 │  │                │  │                │  │                      │  │
 │  │ colors.ts      │  │ types/         │  │ Button (shadcn)      │  │
-│  │ strings.ts     │  │ wireTypes.ts   │  │ DataTable            │  │
+│  │ strings.ts     │  │                │  │ DataTable            │  │
 │  │ fonts.ts       │◄─┤ apiClient/     │  │ Pill                 │  │
 │  │ spaces.ts      │  │   client.ts    │◄─┤ StatCard             │  │
 │  │ tailwindPreset │  │   mappers.ts   │  │ Card / RowMenu       │  │
@@ -132,7 +132,7 @@ Manager Payments (/manager/payments)
 ├── Sortable columns: property/unit, amount, period, paid on, status
 └── Row click → Tenant Profile; PaymentRowMenu for per-row actions
 
-Property List → Property Detail (/manager/properties/[id])
+Property List (/manager/properties) - rows expand to show units
 ├── PillTab status filters (All / Overdue / Outstanding / Paid / Vacant)
 ├── Search + sort on property/unit columns
 ├── Add Property modal
@@ -158,7 +158,7 @@ Tenant Profile (/manager/tenants/[id])
 
 ### Tenant Side (`/tenant`)
 
-The tenant has a read-only view of their own context plus the ability to pay outstanding rent. Currently scoped to Alice Johnson (tenant-1).
+The tenant has a read-only view of their own context plus the ability to pay outstanding rent. Currently scoped to Bob Martinez (tenant-2).
 
 ```
 Tenant Dashboard (/tenant)
@@ -344,11 +344,10 @@ packages/tokens/src/
 /manager                                → ManagerDashboard
 /manager/payments                       → PaymentsPage (cross-portfolio payment list)
 /manager/properties                     → PropertiesList
-/manager/properties/[id]                → PropertyDetail
 /manager/properties/[id]/units/[unitId] → UnitDetail
 /manager/tenants                        → TenantsList
 /manager/tenants/[id]                   → TenantProfile (manager's view)
-/tenant                                 → TenantDashboard (tenant-1 / Alice Johnson)
+/tenant                                 → TenantDashboard (tenant-2 / Bob Martinez)
 ```
 
 All pages are thin Next.js server components that simply render their corresponding client view component, keeping routing and UI logic separate.
