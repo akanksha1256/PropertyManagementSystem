@@ -49,7 +49,7 @@ export const ScoreRing = ({
             dataKey="value"
             strokeWidth={0}
           >
-            <Cell fill="#EBECDC" />
+            <Cell fill={colors.sand[200]} />
           </Pie>
         </PieChart>
       </div>
@@ -75,7 +75,7 @@ export const ScoreRing = ({
           strokeWidth={0}
         >
           <Cell fill={scoreColor(score)} />
-          <Cell fill="#EBECDC" />
+          <Cell fill={colors.sand[200]} />
         </Pie>
       </PieChart>
     </div>

@@ -6,7 +6,7 @@ const properties: Property[] = [
     name: "Maple Heights",
     address: "123 Maple St, Austin TX 78701",
     manager_name: "James Carter",
-    manager_email: "james.carter@rentportal.com",
+    manager_email: "james.carter@pms.example",
     manager_contact: "+1 512-555-0200",
   },
   {
@@ -14,7 +14,7 @@ const properties: Property[] = [
     name: "Riverside Lofts",
     address: "456 River Rd, Austin TX 78702",
     manager_name: "Sarah Mitchell",
-    manager_email: "sarah.mitchell@rentportal.com",
+    manager_email: "sarah.mitchell@pms.example",
     manager_contact: "+1 512-555-0201",
   },
   {
@@ -22,7 +22,7 @@ const properties: Property[] = [
     name: "Sunset Villas",
     address: "789 Sunset Blvd, Austin TX 78703",
     manager_name: "James Carter",
-    manager_email: "james.carter@rentportal.com",
+    manager_email: "james.carter@pms.example",
     manager_contact: "+1 512-555-0200",
   },
   {
@@ -30,7 +30,7 @@ const properties: Property[] = [
     name: "Parkview Terrace",
     address: "321 Park Ave, Austin TX 78704",
     manager_name: "Sarah Mitchell",
-    manager_email: "sarah.mitchell@rentportal.com",
+    manager_email: "sarah.mitchell@pms.example",
     manager_contact: "+1 512-555-0201",
   },
   {
@@ -38,7 +38,7 @@ const properties: Property[] = [
     name: "Harbor View",
     address: "654 Harbor Dr, Austin TX 78705",
     manager_name: "James Carter",
-    manager_email: "james.carter@rentportal.com",
+    manager_email: "james.carter@pms.example",
     manager_contact: "+1 512-555-0200",
   },
   {
@@ -46,7 +46,7 @@ const properties: Property[] = [
     name: "The Grand",
     address: "987 Grand Blvd, Austin TX 78706",
     manager_name: "Sarah Mitchell",
-    manager_email: "sarah.mitchell@rentportal.com",
+    manager_email: "sarah.mitchell@pms.example",
     manager_contact: "+1 512-555-0201",
   },
 ];
@@ -994,11 +994,11 @@ const createDb = () => ({
 
 declare global {
   // eslint-disable-next-line no-var
-  var __kiara_db: ReturnType<typeof createDb> | undefined;
+  var __pms_db: ReturnType<typeof createDb> | undefined;
 }
 
 export const db: ReturnType<typeof createDb> =
-  globalThis.__kiara_db ?? (globalThis.__kiara_db = createDb());
+  globalThis.__pms_db ?? (globalThis.__pms_db = createDb());
 
 export function getCurrentPeriodMonth(): string {
   const now = new Date();

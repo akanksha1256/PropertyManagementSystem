@@ -200,7 +200,7 @@ export const PayRentModal = ({ tenantId, leaseId, periodMonth, amountDue, onClos
                       <button
                         onClick={() => setShowAddForm(true)}
                         disabled={modalState === "processing"}
-                        className="w-full flex items-center gap-3 rounded-xl border border-dashed border-sand-400 px-4 py-3 text-[13.5px] text-muted-foreground hover:border-espresso-300 hover:bg-sand-100 transition-colors duration-normal ease-kiara disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="w-full flex items-center gap-3 rounded-xl border border-dashed border-sand-400 px-4 py-3 text-[13.5px] text-muted-foreground hover:border-espresso-300 hover:bg-sand-100 transition-colors duration-normal ease-standard disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <Plus className="h-4 w-4" />
                         Add new method

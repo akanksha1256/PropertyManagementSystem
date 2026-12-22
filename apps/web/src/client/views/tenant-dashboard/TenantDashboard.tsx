@@ -60,7 +60,7 @@ export const TenantDashboard = ({ tenantId }: Props) => {
           className={`rounded-xl border overflow-hidden mb-6 ${
             heroPayment.status === "overdue"
               ? "border-destructive/25 bg-gradient-to-br from-destructive-bg to-white"
-              : "border-warning/25 bg-gradient-to-br from-[#FBF1DD] to-white"
+              : "border-warning/25 bg-gradient-to-br from-warning-bg to-white"
           }`}
         >
           <div className="p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">

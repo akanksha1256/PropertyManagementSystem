@@ -3,16 +3,32 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { colors, strings } from "@repo/tokens";
 
 function PinwheelIcon() {
   return (
-    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" fill="none">
-      <path d="M16 16 L16 2 A14 14 0 0 1 30 16 Z" fill="#FF6139" />
-      <path d="M16 16 L30 16 A14 14 0 0 1 16 30 Z" fill="#733635" />
-      <path d="M16 16 L16 30 A14 14 0 0 1 2 16 Z" fill="#FF6139" opacity=".7" />
-      <path d="M16 16 L2 16 A14 14 0 0 1 16 2 Z" fill="#733635" opacity=".7" />
-      <circle cx="16" cy="16" r="3.2" fill="#F5F5ED" />
+    <svg
+      width="30"
+      height="30"
+      viewBox="0 0 32 32"
+      aria-hidden="true"
+      fill="none"
+      className="flex-none"
+    >
+      <path d="M16 16 L16 2 A14 14 0 0 1 30 16 Z" fill={colors.coral[500]} />
+      <path d="M16 16 L30 16 A14 14 0 0 1 16 30 Z" fill={colors.maroon[600]} />
+      <path d="M16 16 L16 30 A14 14 0 0 1 2 16 Z" fill={colors.coral[500]} opacity=".7" />
+      <path d="M16 16 L2 16 A14 14 0 0 1 16 2 Z" fill={colors.maroon[600]} opacity=".7" />
+      <circle cx="16" cy="16" r="3.2" fill={colors.cream} />
     </svg>
+  );
+}
+
+function BrandName() {
+  return (
+    <span className="text-[15px] font-semibold leading-tight text-espresso-900">
+      {strings.app.name}
+    </span>
   );
 }
 
@@ -139,13 +155,11 @@ export const TenantNav = () => {
       <div className="mx-auto flex h-16 max-w-container-xl items-center justify-between px-6">
         <div className="flex items-center gap-3">
           <PinwheelIcon />
-          <span className="font-semibold tracking-[0.12em] text-espresso-900 text-[17px]">
-            KIARA
-          </span>
+          <BrandName />
         </div>
         <button
           onClick={() => router.push("/manager")}
-          className="flex items-center gap-2 rounded-full bg-sand-200 px-4 py-2 text-sm font-medium text-espresso-700 hover:bg-sand-400 transition-colors duration-normal"
+          className="flex flex-none items-center gap-2 whitespace-nowrap rounded-full bg-sand-200 px-4 py-2 text-sm font-medium text-espresso-700 hover:bg-sand-400 transition-colors duration-normal"
         >
           Switch to Manager
         </button>
@@ -193,9 +207,7 @@ export const Nav = () => {
       <aside className="hidden md:flex w-[250px] flex-none bg-cream border-r border-sand-400 sticky top-0 h-screen flex-col py-5 px-4">
         <div className="flex items-center gap-3 px-3 pb-6">
           <PinwheelIcon />
-          <span className="font-semibold tracking-[0.12em] text-espresso-900 text-[16px]">
-            KIARA
-          </span>
+          <BrandName />
         </div>
 
         <nav className="flex flex-col gap-0.5 flex-1" aria-label="Main navigation">
@@ -246,15 +258,13 @@ export const Nav = () => {
       <aside
         aria-label="Navigation menu"
         aria-hidden={!drawerOpen}
-        className="md:hidden fixed left-0 top-0 bottom-0 z-modal w-72 bg-cream border-r border-sand-400 flex flex-col py-5 px-4 transition-transform duration-300 ease-kiara"
+        className="md:hidden fixed left-0 top-0 bottom-0 z-modal w-72 bg-cream border-r border-sand-400 flex flex-col py-5 px-4 transition-transform duration-300 ease-standard"
         style={{ transform: drawerOpen ? "translateX(0)" : "translateX(-100%)" }}
       >
         <div className="flex items-center justify-between px-1 pb-6">
           <div className="flex items-center gap-3">
             <PinwheelIcon />
-            <span className="font-semibold tracking-[0.12em] text-espresso-900 text-[16px]">
-              KIARA
-            </span>
+            <BrandName />
           </div>
           <button
             onClick={() => setDrawerOpen(false)}
