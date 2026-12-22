@@ -3,6 +3,7 @@
 import React from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import { Card, CardTitle, CardContent, CommonTooltip, MutedText } from "@repo/ui";
+import { colors } from "@repo/tokens";
 import { EmptyState } from "@/client/views/EmptyScreen";
 
 export interface BarDefinition {
@@ -73,18 +74,18 @@ export const BarChartCard = ({
             >
               <XAxis
                 dataKey={xAxisKey}
-                tick={{ fontSize: 11.5, fill: "#8B716E" }}
+                tick={{ fontSize: 11.5, fill: colors.espresso[500] }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
                 tickFormatter={yAxisFormatter}
-                tick={{ fontSize: 11.5, fill: "#8B716E" }}
+                tick={{ fontSize: 11.5, fill: colors.espresso[500] }}
                 axisLine={false}
                 tickLine={false}
                 width={44}
               />
-              <Tooltip content={<CommonTooltip />} cursor={{ fill: "#F3F4E9" }} />
+              <Tooltip content={<CommonTooltip />} cursor={{ fill: colors.sand[100] }} />
               {bars.map((bar) => (
                 <Bar
                   key={bar.dataKey}

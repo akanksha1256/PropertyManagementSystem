@@ -1,4 +1,4 @@
-// Kiara type scale - Albert Sans primary, Sentient for display/editorial
+// Type scale - Albert Sans primary, Sentient for display/editorial
 export const fontFamilies = {
   sans: "'Albert Sans', system-ui, sans-serif",
   serif: "'Sentient', Georgia, serif",

@@ -17,8 +17,8 @@ export const strings = {
   },
 
   app: {
-    name: "RentPortal",
-    tagline: "A rent management portal.",
+    name: "Property Management System",
+    tagline: "Manage properties, leases, tenants and rent payments.",
   },
 
   nav: {
@@ -239,7 +239,7 @@ export const strings = {
       fieldManagerName: "Manager Name",
       fieldManagerNamePlaceholder: "e.g. James Carter",
       fieldManagerEmail: "Manager Email",
-      fieldManagerEmailPlaceholder: "e.g. james@rentportal.com",
+      fieldManagerEmailPlaceholder: "e.g. james@pms.example",
       fieldManagerContact: "Manager Contact",
       fieldManagerContactPlaceholder: "e.g. +1 512-555-0100",
       fieldUnitCount: "Number of Units",

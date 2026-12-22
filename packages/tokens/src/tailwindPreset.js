@@ -79,7 +79,7 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ["'Albert Sans'", "system-ui", "sans-serif"],
+        sans: ["var(--font-albert-sans)", "'Albert Sans'", "system-ui", "sans-serif"],
         serif: ["'Sentient'", "Georgia", "serif"],
         mono: ["'JetBrains Mono'", "monospace"],
       },
@@ -129,7 +129,7 @@ module.exports = {
         slower: "500ms",
       },
       transitionTimingFunction: {
-        kiara: "cubic-bezier(0.2, 0, 0, 1)",
+        standard: "cubic-bezier(0.2, 0, 0, 1)",
         spring: "cubic-bezier(0.34, 1.56, 0.64, 1)",
       },
       boxShadow: {

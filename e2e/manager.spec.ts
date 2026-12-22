@@ -26,20 +26,22 @@ test.describe("Manager dashboard", () => {
   });
 });
 
-test.describe("Property detail", () => {
-  test("navigates from the dashboard to a property and shows its units", async ({ page }) => {
-    await page.goto("/manager");
+test.describe("Properties list", () => {
+  test("expands a property and opens one of its units", async ({ page }) => {
+    await page.goto("/manager/properties");
 
-    await page.getByText("Maple Heights").click();
+    await page.getByText("Maple Heights").filter({ visible: true }).click();
+    await page.getByText("Apt 101").filter({ visible: true }).click();
 
-    await expect(page).toHaveURL(/\/manager\/properties\/prop-1/);
-    await expect(page.getByText("Apt 101")).toBeVisible();
+    await expect(page).toHaveURL(/\/manager\/properties\/prop-1\/units\/unit-1/);
   });
 
-  test("shows the Units section heading", async ({ page }) => {
-    await page.goto("/manager/properties/prop-1");
+  test("shows a property's units when it is expanded", async ({ page }) => {
+    await page.goto("/manager/properties");
 
-    await expect(page.getByText(/Units/)).toBeVisible();
+    await page.getByText("Maple Heights").filter({ visible: true }).click();
+
+    await expect(page.getByText("Apt 101").filter({ visible: true })).toBeVisible();
   });
 });
 
